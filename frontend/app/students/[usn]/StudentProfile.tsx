@@ -21,6 +21,7 @@ import {
   UserIcon,
 } from "../../components/icons";
 import { ApiService } from "../../lib/api.js";
+import { INSTITUTE } from "../../lib/demo.js";
 import { displayName, displayUrl, safeUrl } from "../../lib/format";
 import type { Student } from "../../lib/types";
 
@@ -227,7 +228,7 @@ export default function StudentProfile({ usn }: { usn: string }) {
               <div><dt>USN</dt><dd className="mono">{student.usn}</dd></div>
               <div><dt>Branch</dt><dd>{student.branch}</dd></div>
               <div><dt>Programme</dt><dd>B.E., 2024–2028</dd></div>
-              <div><dt>Institute</dt><dd>MITE</dd></div>
+              <div><dt>Institute</dt><dd>{INSTITUTE}</dd></div>
             </dl>
           </section>
 

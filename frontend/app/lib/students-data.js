@@ -3,7 +3,9 @@
  * Used as a last-resort fallback if the backend is unavailable.
  * All student data is served exclusively from the backend API.
  */
-export const BATCH_INFO = {
+export const BATCH_INFO = process.env.NEXT_PUBLIC_DEMO === '1'
+  ? { branch: "AIML", branchFullName: "Artificial Intelligence & Machine Learning", batch: "2024-2028", strength: 24 }
+  : {
   branch: "AIML",
   branchFullName: "Artificial Intelligence & Machine Learning",
   batch: "2024-2028",

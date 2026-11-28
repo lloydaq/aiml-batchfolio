@@ -5,6 +5,7 @@ import "./globals.css";
 import AuthProvider from "./components/AuthProvider";
 import CardTilt from "./components/CardTilt";
 import ScrollRail from "./components/ScrollRail";
+import { DEMO } from "./lib/demo.js";
 import SiteNav from "./components/SiteNav";
 import SiteFooter from "./components/SiteFooter";
 import { themeInitScript } from "./components/ThemeToggle";
@@ -17,8 +18,10 @@ export const metadata: Metadata = {
     default: "AIML Batchfolio · Class of 2024–2028",
     template: "%s · AIML Batchfolio",
   },
-  description:
-    "The people, projects, skills and resumes of the AI & Machine Learning department at MITE, Class of 2024–2028.",
+  description: DEMO
+    ? "A design demo of a student portfolio directory, using fictional students."
+    : "The people, projects, skills and resumes of the AI & Machine Learning department at MITE, Class of 2024–2028.",
+  robots: DEMO ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -44,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteFooter />
           <CardTilt />
           <ScrollRail />
+          {DEMO && <p className="demo-ribbon">Demo · fictional students</p>}
         </AuthProvider>
       </body>
     </html>

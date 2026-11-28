@@ -4164,3 +4164,20 @@ button.card {
   overflow: clip;
   border-radius: 20px;
 }
+
+/* Shown only in the public demo build. */
+.demo-ribbon {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 45;
+  padding: 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  pointer-events: none;
+}

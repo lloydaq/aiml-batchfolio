@@ -10,13 +10,14 @@ import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
 import { ChevronDown, LogOutIcon, PencilIcon, UserIcon } from "./icons";
 import { displayName, firstName } from "../lib/format";
+import { DEMO } from "../lib/demo.js";
 
 const LINKS = [
   { href: "/", label: "Home", match: (p: string) => p === "/" },
   { href: "/students", label: "Students", match: (p: string) => p.startsWith("/students") },
   { href: "/resumes", label: "Resumes", match: (p: string) => p.startsWith("/resumes") },
   { href: "/#contributors", label: "Contributors", match: () => false },
-];
+].filter((link) => !(DEMO && link.label === "Contributors"));
 
 function AccountMenu() {
   const { user, openEditProfile, logout } = useAuth();

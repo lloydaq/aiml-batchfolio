@@ -4,6 +4,7 @@
  * Configure NEXT_PUBLIC_API_BASE_URL for deployed environments.
  */
 import { BATCH_INFO } from './students-data.js';
+import { DEMO, demoStudentRows } from './demo.js';
 
 const configuredApiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
 
@@ -474,3 +475,21 @@ export const ApiService = {
     return data;
   },
 };
+
+// Public demo: no backend. Fictional students only, and sign-in is switched off.
+if (DEMO) {
+  const students = () => demoStudentRows().map(normalizeStudent);
+  Object.assign(ApiService, {
+    getBatchInfo: async () => BATCH_INFO,
+    getCachedStudents: () => null,
+    getStudents: async () => students(),
+    getStudentByUsn: async (usn) => {
+      const found = students().find((s) => s.usn === usn);
+      if (!found) throw new Error('Student not found');
+      return found;
+    },
+    login: async () => {
+      throw new Error('Sign-in is switched off in this demo.');
+    },
+  });
+}

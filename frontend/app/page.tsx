@@ -19,12 +19,15 @@ import {
   UsersIcon,
 } from "./components/icons";
 import { BATCH_INFO } from "./lib/students-data.js";
+import { DEMO, INSTITUTE } from "./lib/demo.js";
 import { displayName, relativeTime, safeUrl } from "./lib/format";
 import { useStudents } from "./lib/useStudents";
 import type { Student } from "./lib/types";
 
 // The people who built Batchfolio. Matched to directory entries by name to link their profiles.
-const CONTRIBUTORS = [
+// Real people, so they are left out of the public demo's bundle.
+const CONTRIBUTORS =
+  process.env.NEXT_PUBLIC_DEMO === "1" ? [] : [
   { name: "Alok M Poojary", image: "/assets/Alok%20M%20Poojary.webp" },
   { name: "Lakshmeesha", image: "/assets/Lakshmeesha.webp" },
   { name: "Mohammed Fayaz", image: "/assets/Mohammed%20Fayaz.webp" },
@@ -138,7 +141,7 @@ export default function HomePage() {
             <div>
               <span className="pill">
                 <span className="pill-dot" aria-hidden="true" />
-                Class of 2024–2028 · MITE
+                Class of 2024–2028 · {INSTITUTE}
               </span>
               <h1 id="hero-title">
                 AIML <span>Batchfolio</span>
@@ -232,6 +235,7 @@ export default function HomePage() {
                 <p>Preview and download resumes.</p>
               </div>
             </Link>
+            {!DEMO && (
             <Link href="/#contributors" className="card card-interactive quick-card">
               <span className="stat-icon"><UsersIcon /></span>
               <div>
@@ -239,6 +243,7 @@ export default function HomePage() {
                 <p>The team behind Batchfolio.</p>
               </div>
             </Link>
+            )}
             {user ? (
               <button type="button" onClick={openEditProfile} className="card card-interactive quick-card">
                 <span className="stat-icon"><PencilIcon /></span>
@@ -259,6 +264,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {!DEMO && (
         <section className="section" id="contributors" aria-labelledby="contributors-title">
           <div className="section-head">
             <div>
@@ -272,6 +278,7 @@ export default function HomePage() {
             className="contributors-rail"
           />
         </section>
+        )}
       </div>
     </div>
   );

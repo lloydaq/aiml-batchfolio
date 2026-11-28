@@ -6,13 +6,14 @@ import NeuralArt from "./NeuralArt";
 import { useAuth } from "./AuthProvider";
 import { ArrowRight, BranchIcon, FileIcon, HomeIcon, LogOutIcon, PencilIcon, UsersIcon } from "./icons";
 import { displayName } from "../lib/format";
+import { DEMO, INSTITUTE } from "../lib/demo.js";
 
 const ITEMS = [
   { href: "/", label: "Home", note: "Batch at a glance", Icon: HomeIcon },
   { href: "/students", label: "Students", note: "Search the directory", Icon: UsersIcon },
   { href: "/resumes", label: "Resumes", note: "Preview and download", Icon: FileIcon },
   { href: "/#contributors", label: "Contributors", note: "Who built this", Icon: BranchIcon },
-];
+].filter((item) => !(DEMO && item.label === "Contributors"));
 
 const stagger = (index: number) => ({ "--i": index }) as React.CSSProperties;
 
@@ -87,7 +88,7 @@ export default function MobileMenu({ pathname, onClose }: { pathname: string; on
         </div>
 
         <p className="menu-foot" style={stagger(ITEMS.length + 1)}>
-          AI &amp; Machine Learning · MITE · 2024–2028
+          AI &amp; Machine Learning · {INSTITUTE} · 2024–2028
         </p>
       </div>
     </div>
